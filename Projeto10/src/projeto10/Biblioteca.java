@@ -57,6 +57,8 @@ public class Biblioteca {
          return complAutores;
      }
      
+     
+     
         public List<Livro> pesquisarTodosLivro(){
             return this.lista;
         }
