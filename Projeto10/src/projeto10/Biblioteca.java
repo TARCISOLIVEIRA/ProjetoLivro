@@ -9,21 +9,23 @@ public class Biblioteca {
     public Biblioteca(){
         this.lista = new ArrayList();
     } 
-     public void adicionarLivro(Livro livro){
+    
+    
+     public void addBook(Livro livro){
          lista.add(livro);
      }  
      
-     public void removeLivro(String titulo){
-         for(Livro livro : this.lista){
-             if(livro.getTitulo().equals(titulo)){
-                 lista.remove(livro);
-             }
-         }
+     public void removeBook(String titulo){
+         
+            Livro livro = this.findBookByTitle(titulo);
+            this.lista.remove(livro);
+         
+            
      }  
      
       
      
-     public Livro pesquisarTitulo(String titulo){
+     public Livro findBookByTitle(String titulo){
          for (Livro livro : lista){
              if(livro.getTitulo().equals(titulo)){
                  return livro;
@@ -32,7 +34,7 @@ public class Biblioteca {
                  return null;
      }
      
-     public Livro pesquisarAutor(String nomeAutor){
+     public Livro findBookByAuthor(String nomeAutor){
          for(Livro livro : lista){
              Autor autor = livro.findAutor(nomeAutor);
              
@@ -41,15 +43,15 @@ public class Biblioteca {
              
          }
                  
-            return null; 
+                 return null; 
          }   
      
      
-     public List<Autor> pesquisarAutorCidade(String cidade){
+     public List<Autor> findAutorByCity(String cidade){
          List<Autor> complAutores = new ArrayList();
          
          for(Livro livro: lista){
-             List<Autor> listaCompleta = livro.pesquisarPorCidade(cidade);
+             List<Autor> listaCompleta = livro.findAutorByCity(cidade);
              
              listaCompleta.addAll(complAutores);
          
@@ -59,7 +61,7 @@ public class Biblioteca {
      
      
      
-        public List<Livro> pesquisarTodosLivro(){
+        public List<Livro> findAllBooks(){
             return this.lista;
         }
 

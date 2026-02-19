@@ -105,17 +105,15 @@ public class Livro {
     }
     
     
-    public void adcionarAutor(Autor autor){
+    public void addAutor(Autor autor){
         this.autores.add(autor);
     }
 
+    
     public void removeAutor(String nomeautor){
-        
-        for (Autor a : this.autores){
-            if( a.getNome().equals(nomeautor)){
-                this.autores.remove(a);
-            }
-        }
+        Autor autor =this.findAutor(nomeautor);
+        this.autores.remove(autor);
+          
         
     }
     
@@ -129,15 +127,15 @@ public class Livro {
         
     }
 
-    public List<Autor> pesquisarPorCidade(String nomeCidade){
-        List<Autor> encontrados = new ArrayList();
+    public List<Autor> findAutorByCity(String nomeCidade){
+        List<Autor> autoresencontrados = new ArrayList();
         
         for(Autor a : this.autores){
             if(a.getNome().equals(nomeCidade)){
-                encontrados.add(a);
+                autoresencontrados.add(a);
             }
         }
-                return encontrados;
+                return autoresencontrados;
     }
 
 
